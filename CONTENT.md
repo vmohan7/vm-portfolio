@@ -51,6 +51,16 @@ Current public positioning used on the site: Vasanth Mohan's LinkedIn headline i
 - Portfolio credit: **Author**
 - Summary scope: disaggregated inference and the infrastructure behind AI agents
 
+### Talk: Intel Spotlight Series at AWS re:Invent
+
+- Display title: **Building Responsive AI Agents with Intel GPU D-series, Xeon 6, and SambaNova RDUs**, transcribed from the visible session slide in the supplied post's photograph.
+- Source: https://www.linkedin.com/feed/update/urn:li:ugcPost:7533727698494427136/
+- Vasanth's own public recap confirms speaking with Intel at its AWS re:Invent Spotlight Series, on D-Series GPUs, SN50 RDUs, vLLM, disaggregated inference, and agentic workloads.
+- Credit: **Speaker**. Year **2026** is visible on the slide. An exact session date is not confirmed and is omitted rather than inferred from the post ID or relative post age.
+- The recap mentions a roundtable “tomorrow”; it is not represented as a completed appearance or added as a separate session. No recording is verified or claimed.
+- Photograph: `assets/gallery/intel-spotlight-reinvent-2026.jpg` (800 × 1066), optimized from the post's supplied image with metadata removed. It depicts a presenter at an Intel lectern under the session-title slide; identity is grounded in the user's recap, not inferred from a face.
+- Placement: first recent Presentations entry and one photo at the start of Gallery, both linked to the original post with “View on LinkedIn.” Homepage selections remain unchanged.
+
 ### Talk: The AI Conference 2026
 
 - Display title: **Premium Inference for the Agentic AI Era**
@@ -212,9 +222,9 @@ Earlier work stays below the recent selections and carries its original date. Th
 
 ## Published photographs
 
-The local photographs below are selected from Vasanth Mohan’s own public LinkedIn presence and are included in this portfolio at the owner’s request. The event captions intentionally make no claim about a speaking role or exact date.
+The local photographs below are selected from Vasanth Mohan’s own public LinkedIn presence and are included in this portfolio at the owner’s request. Event captions avoid unverified speaking roles and exact dates; the Intel Spotlight speaking credit is supported by Vasanth's own session recap.
 
-The selected images were visually checked against their source posts. The portrait is 800 × 800; ten event photos are 800 × 600, the Daytona and Step SF photos are 800 × 533, and the AI Agents meetup photo is 800 × 534. Optimized local JPEGs retain no EXIF/location metadata and do not depend on expiring LinkedIn CDN URLs. Announcement screenshots, benchmark graphics, and photographs from other people’s reposts were not selected. The thirteen-image gallery keeps recent selections first and follows with earlier event highlights; all images load lazily.
+The selected images were visually checked against their source posts. The portrait is 800 × 800; ten event photos are 800 × 600, the Daytona and Step SF photos are 800 × 533, the AI Agents meetup photo is 800 × 534, and the Intel Spotlight photo is 800 × 1066. Optimized local JPEGs retain no EXIF/location metadata and do not depend on expiring LinkedIn CDN URLs. Announcement screenshots, benchmark graphics, and photographs from other people’s reposts were not selected. The fourteen-image gallery keeps recent selections first and follows with earlier event highlights; all images load lazily.
 
 ### Daytona & SambaNova AI Builders — San Jose
 

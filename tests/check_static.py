@@ -17,6 +17,7 @@ EXPECTED_IMAGES = {
     "index.html": ["assets/vasanth-mohan-portrait-v3.jpg", "assets/presentations/generationship-2026.jpg", "assets/gallery/ai-conference-2026.jpg", "assets/presentations/disambiguation-2026.jpg"],
     "writing.html": [],
     "talks.html": [
+        "assets/gallery/intel-spotlight-reinvent-2026.jpg",
         "assets/presentations/generationship-2026.jpg",
         "assets/gallery/ai-conference-2026.jpg",
         "assets/presentations/disambiguation-2026.jpg",
@@ -30,6 +31,7 @@ EXPECTED_IMAGES = {
         "assets/presentations/entervr-2019.jpg",
     ],
     "gallery.html": [
+        "assets/gallery/intel-spotlight-reinvent-2026.jpg",
         "assets/gallery/ai-conference-2026.jpg",
         "assets/gallery/daytona-ai-builders-talk.jpg",
         "assets/gallery/raise-summit.jpg",
@@ -47,6 +49,7 @@ EXPECTED_IMAGES = {
     "about.html": ["assets/vasanth-mohan-portrait-v3.jpg"],
 }
 EXPECTED_DECLARED_DIMENSIONS = {
+    "assets/gallery/intel-spotlight-reinvent-2026.jpg": ("800", "1066"),
     "assets/presentations/disambiguation-2026.jpg": ("1280", "720"),
     "assets/gallery/ai-conference-2026.jpg": ("800", "600"),
     "assets/vasanth-mohan-portrait-v3.jpg": ("800", "800"),
@@ -291,12 +294,21 @@ def main() -> int:
     recent_presentations = re.findall(r'<article class="talk-entry"[^>]*>.*?</article>', html_by_page["talks.html"], re.DOTALL)
     checks.check(
         all(v in recent_presentations[0] for v in (
+            'id="intel-spotlight-reinvent-2026"', 'Speaker', 'Intel Spotlight Series at AWS re:Invent',
+            'Building Responsive AI Agents with Intel GPU D-series, Xeon 6, and SambaNova RDUs',
+            'https://www.linkedin.com/feed/update/urn:li:ugcPost:7533727698494427136/',
+            'src="assets/gallery/intel-spotlight-reinvent-2026.jpg"', 'vLLM',
+        )) and 'Watch' not in recent_presentations[0] and 'datetime=' not in recent_presentations[0],
+        "Intel Spotlight speaking session leads Presentations with slide title, source photo, and no invented exact date or recording",
+    )
+    checks.check(
+        all(v in recent_presentations[1] for v in (
             'id="generationship-2026"', 'The Killer App for AI', 'Rachel Chalmers',
             'Podcast guest', 'datetime="2026-10-14"',
             'https://www.heavybit.com/library/podcasts/generationship/ep-60-the-killer-app-for-ai-with-vasanth-mohan',
             'https://x.com/heavybit/status/2110402518366736612',
             'src="assets/presentations/generationship-2026.jpg"',
-        )) and 'playlist?' not in recent_presentations[0],
+        )) and 'playlist?' not in recent_presentations[1],
         "Generationship leads Presentations with verified guest credit, date, show cover and episode-specific sources",
     )
     token_factory_url = "https://sambanova.ai/blog/the-air-cooled-token-factory-intel-gpu-d-series-sambarack-sn50"
@@ -314,28 +326,28 @@ def main() -> int:
     )
     conference_source = "https://www.linkedin.com/feed/update/urn:li:activity:7511573090246524928/"
     checks.check(
-        all(value in recent_presentations[1] for value in (
+        all(value in recent_presentations[2] for value in (
             'id="ai-conference-2026"', 'Premium Inference for the Agentic AI Era',
             'Speaker', 'Jason Goodison', 'datetime="2026-10-01"',
             'https://agenda.aiconference.com/?session=10d6a43c-96d6-4e44-94c8-47cac67ccb83',
             conference_source, 'src="assets/gallery/ai-conference-2026.jpg"',
             'View on LinkedIn',
-        )) and 'Watch' not in recent_presentations[1],
+        )) and 'Watch' not in recent_presentations[2],
         "the October 1 conference discussion leads Presentations with official details and a sourced photo, not a recording claim",
     )
     code_story = "The Enterprise AI Chip War: Rethinking LLM Silicon &amp; Inference"
     checks.check(
-        all(value in recent_presentations[2] for value in (
+        all(value in recent_presentations[3] for value in (
             'id="disambiguation-2026"', 'The Right Chip for the Right Workload: How Inference Speed Shapes the AI Agentic Era',
             'href="https://www.youtube.com/watch?v=YDTazNT1N-E"', 'Michael Fauscette',
             'Podcast guest', 'Disambiguation Podcast', 'datetime="2026-09-30"',
             'src="assets/presentations/disambiguation-2026.jpg"', 'loading="lazy"',
-        )) and 'Stanford' not in recent_presentations[2],
+        )) and 'Stanford' not in recent_presentations[3],
         "Disambiguation follows the conference with verified episode title, date, guest credit and artwork",
     )
     code_story_url = "https://www.codestory.co/episodes/s13-bonus-the-enterprise-ai-chip-war-rethinking-llm-silicon-inference-with-vasanth-mohan-director-of-product-at-sambanova/"
     checks.check(
-        len(recent_presentations) == 9 and all(value in recent_presentations[3] for value in (
+        len(recent_presentations) == 10 and all(value in recent_presentations[4] for value in (
             'id="code-story-2026"', f'href="{code_story_url}"',
             'src="assets/presentations/code-story-2026.jpg"',
             'loading="lazy"', 'Podcast guest', 'Code Story',
@@ -343,7 +355,7 @@ def main() -> int:
         )),
         "the verified Code Story podcast follows the newest conference discussion",
     )
-    daytona = recent_presentations[4] if len(recent_presentations) > 3 else ""
+    daytona = recent_presentations[5] if len(recent_presentations) > 3 else ""
     checks.check(
         all(value in daytona for value in (
             'id="daytona-ai-builders-2026"', 'Speaker', 'Daytona &amp; SambaNova AI Builders',
@@ -375,7 +387,7 @@ def main() -> int:
     )
     podcast_title = "How Enterprise AI Agents Break Budgets And How To Fix It"
     checks.check(
-        len(recent_presentations) == 9 and all(value in recent_presentations[5] for value in (
+        len(recent_presentations) == 10 and all(value in recent_presentations[6] for value in (
             'id="whats-up-with-tech-2026"',
             'href="https://www.youtube.com/watch?v=7vLJW37wEQ8"',
             'src="assets/presentations/whats-up-with-tech-2026.jpg"',
@@ -387,7 +399,7 @@ def main() -> int:
     )
     episode_links_group = re.search(
         r'<div class="profile-links" role="group" aria-label="Episode links">(.*?)</div>',
-        recent_presentations[5], re.DOTALL,
+        recent_presentations[6], re.DOTALL,
     )
     episode_links = [
         (href, unescape(re.sub(r"<[^>]+>", "", text)).replace("↗", "").strip())
@@ -405,7 +417,7 @@ def main() -> int:
         ],
         "the podcast entry links to the exact episode on each platform, not personal profiles",
     )
-    docsie_episode = recent_presentations[6] if len(recent_presentations) > 5 else ""
+    docsie_episode = recent_presentations[7] if len(recent_presentations) > 5 else ""
     checks.check(
         all(part in docsie_episode for part in (
             'id="so-what-about-ai-agents-2026"',
@@ -446,14 +458,20 @@ def main() -> int:
     )
     gallery_figures = re.findall(r"<figure\b[^>]*>.*?</figure>", html_by_page["gallery.html"], re.DOTALL)
     checks.check(
-        all(value in gallery_figures[0] for value in (
+        'assets/gallery/intel-spotlight-reinvent-2026.jpg' in gallery_figures[0]
+        and 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7533727698494427136/' in gallery_figures[0]
+        and 'View on LinkedIn' in gallery_figures[0],
+        "one source-linked Intel Spotlight session photo leads Gallery",
+    )
+    checks.check(
+        all(value in gallery_figures[1] for value in (
             'src="assets/gallery/ai-conference-2026.jpg"', conference_source,
             'loading="lazy"', 'View on LinkedIn',
         )) and sum('assets/gallery/ai-conference-2026.jpg' in figure for figure in gallery_figures) == 1,
         "one photo from the new AI Conference recap leads Gallery",
     )
     checks.check(
-        len(gallery_figures) == 13 and all(
+        len(gallery_figures) == 14 and all(
             sum(
                 f'src="assets/gallery/{name}.jpg"' in figure
                 and f'https://www.linkedin.com/feed/update/urn:li:activity:{activity}/' in figure
@@ -462,15 +480,15 @@ def main() -> int:
             ) == 1
             for name, activity in ADDITIONAL_GALLERY_SOURCES.items()
         ),
-        "thirteen gallery photographs retain their own source links and new images load lazily",
+        "fourteen gallery photographs retain their own source links and new images load lazily",
     )
     daytona_source = "https://www.linkedin.com/posts/v-mohan_first-sambanova-developer-meetup-since-we-activity-7508716381841063937-zdbg"
     checks.check(
-        f'src="assets/gallery/daytona-ai-builders-talk.jpg"' in gallery_figures[1]
-        and daytona_source in gallery_figures[1]
-        and 'loading="lazy"' in gallery_figures[1]
-        and 'View on LinkedIn' in gallery_figures[1]
-        and gallery_figures[1].count('assets/gallery/daytona-ai-builders-') == 1
+        f'src="assets/gallery/daytona-ai-builders-talk.jpg"' in gallery_figures[2]
+        and daytona_source in gallery_figures[2]
+        and 'loading="lazy"' in gallery_figures[2]
+        and 'View on LinkedIn' in gallery_figures[2]
+        and gallery_figures[2].count('assets/gallery/daytona-ai-builders-') == 1
         and not any('assets/gallery/daytona-ai-builders-room.jpg' in figure for figure in gallery_figures),
         "one Daytona event photo follows the newest conference photo with a concise LinkedIn source link",
     )

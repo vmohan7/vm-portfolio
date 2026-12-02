@@ -7,7 +7,7 @@ A fast, accessible, static portfolio of selected writing, presentations, and pub
 - `index.html` — short introduction, portrait, and four image-led selections with dates and accurate credits
 - `writing.html` — recent writing and selected earlier books/tutorials
 - `talks.html` — Presentations: talks, podcasts, and panels; the original URL is retained for existing links
-- `gallery.html` — thirteen sourced photographs from conferences, hackathons, and developer meetups
+- `gallery.html` — fourteen sourced photographs from conferences, hackathons, and developer meetups
 - `about.html` — profile, public links, and copyable speaker bios
 - `styles.css` — shared editorial layout, responsive rules, print treatment, and design tokens
 - `script.js` — About-page bio copy controls with a clipboard fallback and live status
