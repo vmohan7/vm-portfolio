@@ -4,9 +4,11 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,13 +51,41 @@ def discover_pages(root: Path) -> list[Path]:
     return pages
 
 
+def _git(root: Path, *args: str) -> str | None:
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), *args], capture_output=True, text=True, check=True
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return result.stdout.strip()
+
+
+def last_modified(page: Path) -> str | None:
+    """Date of the page's last commit (committer's own date), or today if it has uncommitted edits.
+
+    Pages outside a git checkout get no lastmod rather than a guessed date. The Pages
+    workflow checks out full history so the generated artifact matches the committed copy.
+    """
+    root = page.parent
+    if _git(root, "rev-parse", "--is-inside-work-tree") != "true":
+        return None
+    if _git(root, "status", "--porcelain", "--", page.name):
+        return date.today().isoformat()
+    return _git(root, "log", "-1", "--format=%cs", "--", page.name) or None
+
+
 def generate_crawl_files(root: Path, output: Path) -> list[str]:
     pages = discover_pages(root)
     urls = [BASE + ("" if page.name == "index.html" else page.name) for page in pages]
     ET.register_namespace("", NAMESPACE)
     urlset = ET.Element(f"{{{NAMESPACE}}}urlset")
-    for url in urls:
-        ET.SubElement(ET.SubElement(urlset, f"{{{NAMESPACE}}}url"), f"{{{NAMESPACE}}}loc").text = url
+    for page, url in zip(pages, urls):
+        entry = ET.SubElement(urlset, f"{{{NAMESPACE}}}url")
+        ET.SubElement(entry, f"{{{NAMESPACE}}}loc").text = url
+        modified = last_modified(page)
+        if modified:
+            ET.SubElement(entry, f"{{{NAMESPACE}}}lastmod").text = modified
     ET.indent(urlset, space="  ")
     ET.ElementTree(urlset).write(output / "sitemap.xml", encoding="utf-8", xml_declaration=True)
     (output / "robots.txt").write_text(

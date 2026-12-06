@@ -14,8 +14,8 @@ PAGE_NAMES = ("index.html", "writing.html", "talks.html", "gallery.html", "about
 CSS_PATH = ROOT / "styles.css"
 JS_PATH = ROOT / "script.js"
 EXPECTED_IMAGES = {
-    "index.html": ["assets/vasanth-mohan-portrait-v3.jpg", "assets/presentations/generationship-2026.jpg", "assets/gallery/ai-conference-2026.jpg", "assets/presentations/disambiguation-2026.jpg"],
-    "writing.html": [],
+    "index.html": ["assets/vasanth-mohan-portrait-v3.jpg", "assets/gallery/intel-spotlight-reinvent-2026.jpg", "assets/presentations/generationship-2026.jpg", "assets/gallery/ai-conference-2026.jpg", "assets/presentations/disambiguation-2026.jpg"],
+    "writing.html": ["assets/writing/air-cooled-token-factory-2026.jpg", "assets/writing/disaggregated-inference-demo-2026.jpg"],
     "talks.html": [
         "assets/gallery/intel-spotlight-reinvent-2026.jpg",
         "assets/presentations/generationship-2026.jpg",
@@ -49,6 +49,8 @@ EXPECTED_IMAGES = {
     "about.html": ["assets/vasanth-mohan-portrait-v3.jpg"],
 }
 EXPECTED_DECLARED_DIMENSIONS = {
+    "assets/writing/air-cooled-token-factory-2026.jpg": ("1200", "630"),
+    "assets/writing/disaggregated-inference-demo-2026.jpg": ("1200", "630"),
     "assets/gallery/intel-spotlight-reinvent-2026.jpg": ("800", "1066"),
     "assets/presentations/disambiguation-2026.jpg": ("1280", "720"),
     "assets/gallery/ai-conference-2026.jpg": ("800", "600"),
@@ -265,7 +267,7 @@ def main() -> int:
     checks.check(not unresolved_fragments, "same-page and cross-page fragments resolve")
     checks.check(
         all(
-            [data.get("href", "") for data in parser.link_elements if "stylesheet" in data.get("rel", "").split()] == ["styles.css?v=7"]
+            [data.get("href", "") for data in parser.link_elements if "stylesheet" in data.get("rel", "").split()] == ["styles.css?v=8"]
             for parser in parsers.values()
         ),
         "all five pages use the versioned shared stylesheet",
@@ -281,6 +283,40 @@ def main() -> int:
         )
         and f'"url": "{canonical_domain}"' in html_by_page["index.html"],
         "canonical, sharing, and Person URLs use the live www domain on every page",
+    )
+    share_card = canonical_domain + "assets/vasanth-mohan-share-card.jpg"
+    meta_values = {
+        name: dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)">', html))
+        for name, html in html_by_page.items()
+    }
+    descriptions = {
+        name: re.search(r'<meta name="description" content="([^"]+)">', html)
+        for name, html in html_by_page.items()
+    }
+    checks.check(
+        all(
+            meta.get("og:image") == share_card and meta.get("twitter:image") == share_card
+            and meta.get("og:image:width") == "1200" and meta.get("og:image:height") == "630"
+            and meta.get("twitter:card") == "summary_large_image"
+            and meta.get("og:title") and meta.get("twitter:title") == meta.get("og:title")
+            and meta.get("og:description") and meta.get("twitter:description") == meta.get("og:description")
+            and len(meta.get("og:image:alt", "")) >= 12
+            and html_by_page[name].count('name="twitter:card"') == 1
+            for name, meta in meta_values.items()
+        )
+        and len({meta.get("og:title") for meta in meta_values.values()}) == len(PAGE_NAMES)
+        and len({meta.get("og:description") for meta in meta_values.values()}) == len(PAGE_NAMES)
+        and all(descriptions.values())
+        and len({match.group(1) for match in descriptions.values() if match}) == len(PAGE_NAMES),
+        "every page has distinct titles and descriptions plus a large share card for Open Graph and X",
+    )
+    card_path = ROOT / "assets/vasanth-mohan-share-card.jpg"
+    card_bytes = card_path.read_bytes() if card_path.is_file() else b""
+    sof = re.search(rb"\xff[\xc0\xc2]..\x08(..)(..)", card_bytes, re.DOTALL)
+    checks.check(
+        card_bytes.startswith(b"\xff\xd8\xff") and 1024 < len(card_bytes) < 300_000
+        and bool(sof) and (int.from_bytes(sof.group(2), "big"), int.from_bytes(sof.group(1), "big")) == (1200, 630),
+        "the share card is a 1200x630 JPEG under 300 KB",
     )
 
     external_links = [data for parser in parsers.values() for href, data in parser.hrefs if href.startswith(("http://", "https://"))]
@@ -432,11 +468,16 @@ def main() -> int:
         "the Docsie episode has its verified title, date, guest and host credits, artwork, and exact platform links",
     )
     checks.check(
-        html_by_page["index.html"].count('class="selection-title"') == 4
-        and all(f'href="talks.html#{anchor}"' in html_by_page["index.html"] for anchor in ('generationship-2026', 'ai-conference-2026', 'disambiguation-2026'))
-        and html_by_page["index.html"].index('href="talks.html#generationship-2026"') < html_by_page["index.html"].index('href="talks.html#ai-conference-2026"') < html_by_page["index.html"].index('href="talks.html#disambiguation-2026"')
+        html_by_page["index.html"].count('class="selection-title"') == 5
+        and all(f'href="talks.html#{anchor}"' in html_by_page["index.html"] for anchor in ('intel-spotlight-reinvent-2026', 'generationship-2026', 'ai-conference-2026', 'disambiguation-2026'))
+        and html_by_page["index.html"].index('href="talks.html#intel-spotlight-reinvent-2026"')
+        < html_by_page["index.html"].index('href="writing.html#air-cooled-token-factory"')
+        < html_by_page["index.html"].index('href="talks.html#generationship-2026"')
+        < html_by_page["index.html"].index('href="talks.html#ai-conference-2026"')
+        < html_by_page["index.html"].index('href="talks.html#disambiguation-2026"')
+        and 'Intel Spotlight Series at AWS re:Invent · 2026' in html_by_page["index.html"]
         and 'class="selection-visual writing-visual" aria-hidden="true"' in html_by_page["index.html"],
-        "homepage features four sourced selections, newest first, with real imagery and a decorative writing icon",
+        "homepage features five sourced selections in reverse-chronological order, led by the Intel Spotlight session",
     )
     archive_previews = re.findall(
         r'<li class="archive-item talk-entry"[^>]*>.*?</li>', html_by_page["talks.html"], re.DOTALL
@@ -457,6 +498,11 @@ def main() -> int:
         "both earlier presentations have lazy-loaded source-linked previews in the shared talk layout",
     )
     gallery_figures = re.findall(r"<figure\b[^>]*>.*?</figure>", html_by_page["gallery.html"], re.DOTALL)
+    checks.check(
+        "Source post on LinkedIn" not in html_by_page["gallery.html"]
+        and all(figure.count("View on LinkedIn") == 1 for figure in gallery_figures),
+        "every gallery photo uses the concise View on LinkedIn source label",
+    )
     checks.check(
         'assets/gallery/intel-spotlight-reinvent-2026.jpg' in gallery_figures[0]
         and 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7533727698494427136/' in gallery_figures[0]
@@ -574,17 +620,17 @@ def main() -> int:
         all(match and unescape(match.group(1)).strip() == linkedin_headline for match in headline_versions),
         "the page introductions use the current LinkedIn headline verbatim",
     )
-    linkedin_about = (
-        "Vasanth Mohan serves as Senior Director of Technical Product Marketing and Developer Relations at SambaNova. "
-        "In previous roles, he has worked with thousands of developers to empower them to build the best scalable solutions "
-        "across many emerging technologies, including VR/AR, Edge Computing, and AI. "
-        "At SambaNova, he is now focused on enabling developers and enterprises to unlock the value of Agentic AI "
-        "with Fast Inference on SambaCloud to solve today's business challenges quickly and efficiently."
+    short_bio = (
+        "Vasanth Mohan serves as Senior Director of Technical Product Marketing and Developer Relations at SambaNova, "
+        "where he helps developers and enterprises unlock the value of agentic AI with fast inference on SambaCloud. "
+        "In previous roles, he worked with thousands of developers to build scalable solutions across emerging "
+        "technologies, including VR/AR, edge computing, and AI."
     )
     short_bio_match = re.search(r'<p id="short-bio">([^<]+)</p>', html_by_page["about.html"])
     checks.check(
-        bool(short_bio_match and unescape(short_bio_match.group(1)).strip() == linkedin_about),
-        "the copyable short bio matches Vasanth's supplied LinkedIn About screenshot verbatim",
+        bool(short_bio_match and unescape(short_bio_match.group(1)).strip() == short_bio)
+        and "business challenges" not in html_by_page["about.html"],
+        "the copyable short bio is the approved two-sentence tightening of Vasanth's LinkedIn About text",
     )
     full_bio_match = re.search(r'<p id="full-bio">(.*?)</p>', html_by_page["about.html"], re.DOTALL)
     full_bio_text = unescape(re.sub(r"<[^>]+>", "", full_bio_match.group(1))).strip() if full_bio_match else ""

@@ -4,14 +4,14 @@ A fast, accessible, static portfolio of selected writing, presentations, and pub
 
 ## Structure
 
-- `index.html` — short introduction, portrait, and four image-led selections with dates and accurate credits
-- `writing.html` — recent writing and selected earlier books/tutorials
+- `index.html` — short introduction, portrait, and five image-led selections, newest first, with dates and accurate credits
+- `writing.html` — recent writing (led by each article's own publisher artwork) and selected earlier books/tutorials
 - `talks.html` — Presentations: talks, podcasts, and panels; the original URL is retained for existing links
 - `gallery.html` — fourteen sourced photographs from conferences, hackathons, and developer meetups
 - `about.html` — profile, public links, and copyable speaker bios
 - `styles.css` — shared editorial layout, responsive rules, print treatment, and design tokens
 - `script.js` — About-page bio copy controls with a clipboard fallback and live status
-- `assets/` — local portrait, gallery photographs, and favicon
+- `assets/` — local portrait, 1200 × 630 social share card, gallery photographs, writing artwork, and favicon
 - `CONTENT.md` — public source ledger and safe update guide
 - `tests/check_navigation.py` — focused five-page navigation contract
 - `tests/check_static.py` — dependency-free cross-page and content-integrity checks
@@ -54,7 +54,7 @@ On every `main` push, the custom runner validates content, builds `_site`, gener
 
 ## Search discovery
 
-The five current HTML pages have distinct titles, descriptions, self-referencing canonical URLs on the `www` domain, and normal crawlable links. The generated root sitemap discovers pages automatically and omits `lastmod` rather than guessing dates. The generated robots file permits crawling and advertises the sitemap. Check the **live** versions of both files after deployment, including any rules added by the domain's proxy.
+The five current HTML pages have distinct titles, descriptions, self-referencing canonical URLs on the `www` domain, Open Graph and X (`summary_large_image`) tags pointing at the shared 1200 × 630 card, and normal crawlable links. The generated root sitemap discovers pages automatically and sets each page's `lastmod` to the date of its last git commit (the workflow checks out full history for this). Because the committed branch copy must match byte-for-byte, regenerate `sitemap.xml` (`python3 scripts/build_site.py --output _site && cp _site/sitemap.xml . && rm -r _site`) in the same commit as any page edit; uncommitted page edits use the current date, so commit on the day you regenerate. The generated robots file permits crawling and advertises the sitemap. Check the **live** versions of both files after deployment, including any rules added by the domain's proxy.
 
 For indexing diagnostics, the domain owner should verify `vasanthmohan.com` in [Google Search Console](https://search.google.com/search-console/), submit `https://www.vasanthmohan.com/sitemap.xml`, and inspect the homepage and key page URLs there. DNS/domain-property verification may require action in the DNS provider. A valid sitemap and crawlable pages help discovery but do not guarantee inclusion or ranking; only Search Console can show Google's indexing decisions for this property.
 

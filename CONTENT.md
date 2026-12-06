@@ -4,7 +4,7 @@ This file records the public evidence behind the portfolio and the rules for add
 
 Public site: https://www.vasanthmohan.com/ . The repository `CNAME` names the `www` host; the apex and former GitHub Pages project address redirect there. Canonical and sharing URLs use the live `www` address.
 
-The Pages Actions workflow generates the root `sitemap.xml` from validated HTML pages without unverified modification dates and a `robots.txt` that allows crawling and advertises that sitemap. Branch-based Pages publishing is still enabled and its built-in deployment can overwrite the Actions artifact. Therefore both generated files are also committed to the branch until the owner switches Pages Source to GitHub Actions. The build test verifies byte-for-byte parity between branch snapshots and the generated artifact. Proxy-injected directives must be checked on the published URL, and indexing or ranking cannot be inferred from these site-side settings.
+The Pages Actions workflow generates the root `sitemap.xml` from validated HTML pages, with each page's `lastmod` taken from the date of its last git commit (the workflow checks out full history; a page with uncommitted edits uses the build date), and a `robots.txt` that allows crawling and advertises that sitemap. Branch-based Pages publishing is still enabled and its built-in deployment can overwrite the Actions artifact. Therefore both generated files are also committed to the branch until the owner switches Pages Source to GitHub Actions. The build test verifies byte-for-byte parity between branch snapshots and the generated artifact. Proxy-injected directives must be checked on the published URL, and indexing or ranking cannot be inferred from these site-side settings.
 
 ## Current profile links
 
@@ -19,13 +19,13 @@ Current public positioning used on the site: Vasanth Mohan's LinkedIn headline i
 
 ### Homepage curation
 
-- The homepage highlights the October 14 Generationship interview, October 1 AI Conference discussion, September 30 Disambiguation interview, and the November 15 SambaNova article on its Intel partnership. Titles, dates, credits, and summary scope derive from the verified records below.
-- It reuses the conference photograph and publisher-provided episode artwork already documented here, with no new image claims or downloads. Episode artwork is contained rather than cropped. The writing mark is an original, decorative inline document icon, hidden from assistive technology.
+- The homepage highlights, newest first: the Intel Spotlight Series session at AWS re:Invent (2026; exact date unconfirmed, so shown by year), the November 15 SambaNova article on its Intel partnership, the October 14 Generationship interview, the October 1 AI Conference discussion, and the September 30 Disambiguation interview. Titles, dates, credits, and summary scope derive from the verified records below.
+- It reuses the Intel Spotlight and conference photographs and publisher-provided episode artwork already documented here, with no new image claims or downloads. The tall Intel Spotlight photo is cropped toward its upper portion so the session slide stays visible. Episode artwork is contained rather than cropped. The writing mark is an original, decorative inline document icon, hidden from assistive technology.
 - The page retains its portrait, current role, cream/ink typography, canonical URL, and navigation. Presentation anchors lead to source-backed details; Writing and Gallery remain accessible. No new articles or unpublished Substack content are introduced.
 
 ### Biography wording
 
-- The homepage and About-page introduction use the LinkedIn headline: **Senior Director, Product Marketing and Developer Relations at SambaNova**. The copyable short bio instead reproduces the three-sentence LinkedIn **About** text verbatim, including its own more specific title, "Technical Product Marketing." Source: https://www.linkedin.com/in/v-mohan
+- The homepage and About-page introduction use the LinkedIn headline: **Senior Director, Product Marketing and Developer Relations at SambaNova**. The copyable short bio is a two-sentence tightening of the LinkedIn **About** text, approved by Vasanth in December 2026: it keeps the About card's own more specific title, "Technical Product Marketing," and its facts (developers and enterprises, agentic AI, fast inference on SambaCloud, thousands of developers, VR/AR, edge computing, AI) and drops the closing filler phrase. Whether to align the two title wordings is an open question for Vasanth; neither is changed without his confirmation. Source: https://www.linkedin.com/in/v-mohan
 - About prose was transcribed from a screenshot supplied by Vasanth in the portfolio conversation. The image itself is private and is not committed or published. Browser profile output had loaded only the headline and Activity sections, which is why a direct DOM read did not capture the About card. Claims such as the developer count and SambaCloud focus are attributed to Vasanth's own About copy, not independently measured.
 - The full bio is original, third-person speaker copy revised to follow Vasanth's requested VR → telecom edge → AI journey. Its three paragraphs cover FusedVR and O'Reilly authorship, MobiledgeX developer advocacy, and current SambaNova work, respectively. It names no events or appearances; those belong on the Presentations page. Paragraph breaks remain in the copied text.
 - The historical MobiledgeX role and prototype-to-production developer-support description come from the official AWE USA 2021 speaker biography: https://www.awexr.com/usa-2021/speaker/2796-vasanth-mohan
@@ -40,6 +40,7 @@ Current public positioning used on the site: Vasanth Mohan's LinkedIn headline i
 - Public byline: **SambaNova | SuperComputing**, not a personal byline. Vasanth directly confirmed that he wrote the piece on behalf of SambaNova and requested public portfolio inclusion with the Intel partnership context.
 - Portfolio credit: **Written by Vasanth Mohan on behalf of SambaNova**. Partnership: **SambaNova & Intel**, corroborated by the article body. This does not claim Intel co-authorship, personal endorsement, or hardware engineering ownership.
 - Original summary covers the article's Intel D-Series prefill / SN50 decode architecture, open serving software, and existing air-cooled facilities. Performance figures, deployment guarantees, and forecast claims are not repeated as independently verified facts.
+- Artwork: `assets/writing/air-cooled-token-factory-2026.jpg` (1200 × 630), a JPEG conversion of the article's own public `og:image`: https://sambanova.ai/hubfs/sambanova-intel.webp . Publisher title artwork with SambaNova and Intel marks, linked to the article; it does not imply Intel endorsement of the portfolio.
 - Placement: first on Writing at `#air-cooled-token-factory`, and replaces the older homepage writing selection. The June 3 bylined article remains on Writing. The full text remains with the publisher; no cross-post or new canonical page is created.
 
 ### Writing: Disaggregated inference demo
@@ -49,7 +50,8 @@ Current public positioning used on the site: Vasanth Mohan's LinkedIn headline i
 - Public byline: Vasanth Mohan
 - Public date: June 3, 2026
 - Portfolio credit: **Author**
-- Summary scope: disaggregated inference and the infrastructure behind AI agents
+- Summary scope: from the public article body — the live COMPUTEX demo of disaggregated inference for AI agents (Nvidia B200 GPUs for prefill, SambaNova SN40 RDUs for decode) running in Vector Core Compute's (VC2) data center, why long-running coding agents make decode the bottleneck ("the right chip for the right workload"), and a preview of the upcoming SN50. The article's speed, throughput, and cost figures and its customer claims are not repeated.
+- Artwork: `assets/writing/disaggregated-inference-demo-2026.jpg` (1200 × 630), an optimized copy of the article's own public `og:image`: https://sambanova.ai/hubfs/The%20First%20Disaggregated%20Inference%20Demo%20for%20AI%20Agents%20Is%20Live.jpg . Publisher title artwork, linked to the article; not a photograph of Vasanth.
 
 ### Talk: Intel Spotlight Series at AWS re:Invent
 
@@ -59,7 +61,7 @@ Current public positioning used on the site: Vasanth Mohan's LinkedIn headline i
 - Credit: **Speaker**. Year **2026** is visible on the slide. An exact session date is not confirmed and is omitted rather than inferred from the post ID or relative post age.
 - The recap mentions a roundtable “tomorrow”; it is not represented as a completed appearance or added as a separate session. No recording is verified or claimed.
 - Photograph: `assets/gallery/intel-spotlight-reinvent-2026.jpg` (800 × 1066), optimized from the post's supplied image with metadata removed. It depicts a presenter at an Intel lectern under the session-title slide; identity is grounded in the user's recap, not inferred from a face.
-- Placement: first recent Presentations entry and one photo at the start of Gallery, both linked to the original post with “View on LinkedIn.” Homepage selections remain unchanged.
+- Placement: first recent Presentations entry and one photo at the start of Gallery, both linked to the original post with “View on LinkedIn.” Since December 2026 it also leads the homepage selections, linking to the Presentations entry.
 
 ### Talk: The AI Conference 2026
 
@@ -224,7 +226,7 @@ Earlier work stays below the recent selections and carries its original date. Th
 
 The local photographs below are selected from Vasanth Mohan’s own public LinkedIn presence and are included in this portfolio at the owner’s request. Event captions avoid unverified speaking roles and exact dates; the Intel Spotlight speaking credit is supported by Vasanth's own session recap.
 
-The selected images were visually checked against their source posts. The portrait is 800 × 800; ten event photos are 800 × 600, the Daytona and Step SF photos are 800 × 533, the AI Agents meetup photo is 800 × 534, and the Intel Spotlight photo is 800 × 1066. Optimized local JPEGs retain no EXIF/location metadata and do not depend on expiring LinkedIn CDN URLs. Announcement screenshots, benchmark graphics, and photographs from other people’s reposts were not selected. The fourteen-image gallery keeps recent selections first and follows with earlier event highlights; all images load lazily.
+The selected images were visually checked against their source posts. The portrait is 800 × 800; ten event photos are 800 × 600, the Daytona and Step SF photos are 800 × 533, the AI Agents meetup photo is 800 × 534, and the Intel Spotlight photo is 800 × 1066. Optimized local JPEGs retain no EXIF/location metadata and do not depend on expiring LinkedIn CDN URLs. Announcement screenshots, benchmark graphics, and photographs from other people’s reposts were not selected. The fourteen-image gallery keeps recent selections first and follows with earlier event highlights; all images load lazily. Every gallery source link uses the same concise label, “View on LinkedIn.”
 
 ### Daytona & SambaNova AI Builders — San Jose
 
@@ -240,6 +242,11 @@ The selected images were visually checked against their source posts. The portra
 - Visible scene: outdoor portrait in a SambaNova cap beside rocks, foliage, and a stream.
 - Treatment: revised square head-and-shoulders crop with the subject shifted right within the frame, following the corrected framing request, and the background camera excluded by cropping (not retouching); cap retained. Optimized to 800 × 800 with EXIF/location metadata removed. Used on Home and About. The original attachment stays outside the public repository.
 - Source: directly supplied by Vasanth for public portfolio use; replaces the previous LinkedIn portrait.
+
+### Share card
+
+- Asset: `assets/vasanth-mohan-share-card.jpg` (1200 × 630), used as every page's `og:image` and `twitter:image` (`summary_large_image`) at its absolute `https://www.vasanthmohan.com/assets/` URL.
+- Built from the portrait above on the site's cream background with ink serif type reading "Vasanth Mohan — Selected Work," the section names, and the domain. No other imagery, logos, or claims are added. Regenerate it if the portrait changes.
 
 ### RAISE Summit, Paris
 

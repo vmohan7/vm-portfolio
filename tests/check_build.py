@@ -2,6 +2,7 @@
 """Exercise the Pages artifact and automatic crawl-file generation."""
 
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -25,6 +26,10 @@ with tempfile.TemporaryDirectory(prefix="site-build-", dir=ROOT) as temp:
         for name in ("robots.txt", "sitemap.xml")
     ), "branch Pages and Actions artifacts must serve identical crawl files until Pages source is switched"
     assert urls == urls_from(stage / "sitemap.xml")
+    lastmods = [node.text or "" for node in ET.parse(stage / "sitemap.xml").findall(f".//{{{NAMESPACE}}}lastmod")]
+    assert len(lastmods) == len(urls) and all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) for value in lastmods), (
+        "every sitemap URL carries a W3C date lastmod from git history"
+    )
     assert len(urls) == len(list(ROOT.glob("*.html")))
     assert urls[0] == BASE and len(urls) == len(set(urls))
     assert (stage / "robots.txt").read_text(encoding="utf-8") == (
@@ -46,6 +51,7 @@ with tempfile.TemporaryDirectory(prefix="site-fixture-") as temp:
     extra_urls = generate_crawl_files(fixture, fixture)
     assert extra_urls == [BASE, BASE + "notes.html", BASE + "writing.html"]
     assert urls_from(fixture / "sitemap.xml") == extra_urls
+    assert b"<lastmod>" not in (fixture / "sitemap.xml").read_bytes(), "pages outside git get no guessed lastmod"
     print("PASS  adding a canonical HTML page automatically adds it to the sitemap")
 
 print("PASS  artifact builder checks completed")
