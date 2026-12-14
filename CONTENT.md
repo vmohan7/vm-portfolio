@@ -19,8 +19,8 @@ Current public positioning used on the site: Vasanth Mohan's LinkedIn headline i
 
 ### Homepage curation
 
-- The homepage highlights, newest first: the Intel Spotlight Series session at AWS re:Invent (2026; exact date unconfirmed, so shown by year), the November 15 SambaNova article on its Intel partnership, the October 14 Generationship interview, the October 1 AI Conference discussion, and the September 30 Disambiguation interview. Titles, dates, credits, and summary scope derive from the verified records below.
-- It reuses the Intel Spotlight and conference photographs and publisher-provided episode artwork already documented here, with no new image claims or downloads. The tall Intel Spotlight photo is cropped toward its upper portion so the session slide stays visible. Episode artwork is contained rather than cropped. The writing mark is an original, decorative inline document icon, hidden from assistive technology.
+- The homepage highlights, newest first: the December 9 AI Infra Summit 6 panel Vasanth moderated, the Intel Spotlight Series session at AWS re:Invent (2026; exact date unconfirmed, so shown by year), the November 15 SambaNova article on its Intel partnership, the October 14 Generationship interview, and the October 1 AI Conference discussion. The September 30 Disambiguation interview moved off the homepage in December 2026 to keep five selections; it remains on Presentations. Titles, dates, credits, and summary scope derive from the verified records below.
+- It reuses the Intel Spotlight and conference photographs and publisher-provided episode artwork already documented here, with no new image claims or downloads. The tall Intel Spotlight photo is cropped toward its upper portion so the session slide stays visible. Episode artwork is contained rather than cropped. The writing mark is an original, decorative inline document icon, and the AI Infra Summit panel uses an original, decorative inline panel-table icon; both are hidden from assistive technology.
 - The page retains its portrait, current role, cream/ink typography, canonical URL, and navigation. Presentation anchors lead to source-backed details; Writing and Gallery remain accessible. No new articles or unpublished Substack content are introduced.
 
 ### Biography wording
@@ -53,6 +53,15 @@ Current public positioning used on the site: Vasanth Mohan's LinkedIn headline i
 - Summary scope: from the public article body — the live COMPUTEX demo of disaggregated inference for AI agents (Nvidia B200 GPUs for prefill, SambaNova SN40 RDUs for decode) running in Vector Core Compute's (VC2) data center, why long-running coding agents make decode the bottleneck ("the right chip for the right workload"), and a preview of the upcoming SN50. The article's speed, throughput, and cost figures and its customer claims are not repeated.
 - Artwork: `assets/writing/disaggregated-inference-demo-2026.jpg` (1200 × 630), an optimized copy of the article's own public `og:image`: https://sambanova.ai/hubfs/The%20First%20Disaggregated%20Inference%20Demo%20for%20AI%20Agents%20Is%20Live.jpg . Publisher title artwork, linked to the article; not a photograph of Vasanth.
 
+### Panel: AI Infra Summit 6
+
+- Display title: **The Agent-Ready Data Center: Latency, Power, and the Cost to Serve**
+- Official agenda: https://www.aiinfra.live/ — lists this panel on the Main Stage of AI INFRA SUMMIT 6, December 9, 2026, The Midway, San Francisco, "Moderated by Vasanth Mohan of SambaNova," with Raja Koduri (OXMIQ), Emilio Andere (Wafer), and Alan Butler (SF Compute). The agenda page is labeled a first look and subject to change; the post below confirms the panel took place.
+- Post-event confirmation and source link: https://www.linkedin.com/posts/thomaseugene_aiinfrastructure-agents-semiconductors-activity-7537033886531325952-PWNf — a public post by Thomas Eugene Green (OXMIQ), published December 10, 2026 (Pacific), recapping Raja Koduri's view from "the panel talk at the AI INFRA SUMMIT in SF" and thanking "our moderator Vasanth Mohan from SambaNova" and fellow speakers Emilio Andere and Alan Butler.
+- Credit: **Moderator**. Summary paraphrases the official session abstract (throughput at usable latency, tokens per watt, utilization, cost to serve). Quotes and takeaways attributed to other panelists are not repeated as Vasanth's views. No recording is verified or claimed.
+- Image: none. The post's photograph comes from another person's post, and gallery photographs are selected only from Vasanth's own public LinkedIn posts, so it was not downloaded. Presentations and the homepage use an original, decorative panel-table icon instead. The existing gallery photo labeled AI Infra Summit comes from Vasanth's own earlier post (May 2026) and is not presented as this panel.
+- Placement: first recent Presentations entry at `#ai-infra-summit-2026`, with "Session details" and "View on LinkedIn" links, and first homepage selection.
+
 ### Talk: Intel Spotlight Series at AWS re:Invent
 
 - Display title: **Building Responsive AI Agents with Intel GPU D-series, Xeon 6, and SambaNova RDUs**, transcribed from the visible session slide in the supplied post's photograph.
@@ -61,7 +70,7 @@ Current public positioning used on the site: Vasanth Mohan's LinkedIn headline i
 - Credit: **Speaker**. Year **2026** is visible on the slide. An exact session date is not confirmed and is omitted rather than inferred from the post ID or relative post age.
 - The recap mentions a roundtable “tomorrow”; it is not represented as a completed appearance or added as a separate session. No recording is verified or claimed.
 - Photograph: `assets/gallery/intel-spotlight-reinvent-2026.jpg` (800 × 1066), optimized from the post's supplied image with metadata removed. It depicts a presenter at an Intel lectern under the session-title slide; identity is grounded in the user's recap, not inferred from a face.
-- Placement: first recent Presentations entry and one photo at the start of Gallery, both linked to the original post with “View on LinkedIn.” Since December 2026 it also leads the homepage selections, linking to the Presentations entry.
+- Placement: second recent Presentations entry (after the December 9 AI Infra Summit panel) and one photo at the start of Gallery, both linked to the original post with “View on LinkedIn.” It is the second homepage selection, linking to the Presentations entry.
 
 ### Talk: The AI Conference 2026
 
